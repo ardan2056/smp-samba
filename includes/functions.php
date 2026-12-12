@@ -132,11 +132,14 @@ function getPopupImageUrl($customSettings = null) {
         }
     }
 
-// Default fallback to maklumat-pelayanan
+    // Default fallback to maklumat-pelayanan only if the file actually exists
     if (file_exists(BASE_DIR . '/assets/images/maklumat-pelayanan.png')) {
         return BASE_URL . '/assets/images/maklumat-pelayanan.png';
     }
-    return BASE_URL . '/assets/uploads/maklumat-pelayanan.png';
+    if (file_exists(BASE_DIR . '/assets/uploads/maklumat-pelayanan.png')) {
+        return BASE_URL . '/assets/uploads/maklumat-pelayanan.png';
+    }
+    return '';
 }
 
 /**

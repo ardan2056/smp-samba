@@ -18,6 +18,9 @@ if (!$popupEnabled) {
 }
 
 $popupImageUrl = getPopupImageUrl($settings);
+if (empty($popupImageUrl)) {
+    return;
+}
 $popupTitle = !empty($settings['popup_title']) ? $settings['popup_title'] : 'Maklumat Pelayanan';
 ?>
 
