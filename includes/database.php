@@ -41,6 +41,9 @@ function getDBConnection() {
             $sqlPath = BASE_DIR . '/database/sekolah.sql';
             if (file_exists($sqlPath)) {
                 $sqlContent = file_get_contents($sqlPath);
+                // Ensure tables are created inside the configured DB_NAME instead of hardcoded sekolah_db
+                $sqlContent = preg_replace('/^\s*CREATE\s+DATABASE\b.*?;\s*$/mi', '', $sqlContent);
+                $sqlContent = preg_replace('/^\s*USE\s+`?[^`;\s]+`?\s*;\s*$/mi', '', $sqlContent);
                 $pdo->exec($sqlContent);
             }
         }
